@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Button, Switch } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { CatalogPickerProps } from 'dsh-codex-model-selector/model-picker'
-import type { ModelCatalog } from '@deepseek-ai/dsh-api-remotes/client'
+import type { ModelDirectoryState } from '@deepseek-ai/dsh-client-ui-model-selection/client'
 import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client'
 import styles from './SmartSelectorSettingsSection.module.css'
 import { modeForModel, unsupportedModelReason } from '../mode.mjs'
@@ -16,6 +16,9 @@ export type ModelPickerSource = {
   subscribe: (listener: () => void) => () => void
   getSnapshot: () => React.ComponentType<CatalogPickerProps> | undefined
 }
+/** Provider groups and per-provider failures exposed by the shared catalog. */
+export type ModelCatalog = Pick<ModelDirectoryState, 'groups' | 'failures'>
+
 type Injected = { scope: ConfigForm<Settings>; loadCatalog: () => Promise<ModelCatalog>; modelPicker: ModelPickerSource }
 export type SmartSelectorSettingsSectionProps = Partial<Injected> & { close?: () => void }
 

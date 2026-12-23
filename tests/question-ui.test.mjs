@@ -135,3 +135,27 @@ test('missing shared picker leaves rule editing available and gives an upgrade a
   assert.ok(nodes(tree).some(node => node.type === 'Button' && node.props.children.includes('添加规则') && !node.props.disabled));
   assert.equal(nodes(tree).some(node => node.type === 'Menu'), false);
 });
+
+test('the settings page requests the shared model catalog without an active Session', async () => {
+  const output = await build({
+    entryPoints: [fileURLToPath(new URL('../src/client/index.ts', import.meta.url))],
+    bundle: true, write: false, format: 'cjs', platform: 'browser',
+    loader: { '.module.css': 'empty' }, external: ['react', 'react/jsx-runtime', '@deepseek-ai/dsh-*'],
+  });
+  const module = { exports: {} };
+  vm.runInNewContext(output.outputFiles[0].text, { module, exports: module.exports, structuredClone, AbortController, require: () => ({}) });
+  const entry = module.exports;
+  assert.ok(entry.inject.includes('remote:models'));
+  const value = { groups: [{ id: 'provider', models: [] }], failures: [] };
+  let injected;
+  let response = { ok: true, value };
+  entry.apply({
+    configForms: { get: () => ({}), describe: () => ({}) },
+    remote: { models: { catalog: async () => response } },
+    inject() {},
+    slots: { inject: (_key, buildSlot) => buildSlot(), register(options) { injected = options.inject(); } },
+  });
+  assert.equal(await injected.loadCatalog(), value);
+  response = { ok: false, error: { code: 'offline', message: 'test provider' } };
+  await assert.rejects(injected.loadCatalog(), /offline: test provider/);
+});

@@ -2,20 +2,19 @@ import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import type {} from '@deepseek-ai/dsh-client-ui-model-selection/client'
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
-import type { ModelCatalog } from '@deepseek-ai/dsh-api-remotes/client'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ModelPickerService } from 'dsh-codex-model-selector/model-picker'
-import { SmartSelectorSettingsSection, type ModelPickerSource, type Settings } from './SmartSelectorSettingsSection.tsx'
+import { SmartSelectorSettingsSection, type ModelCatalog, type ModelPickerSource, type Settings } from './SmartSelectorSettingsSection.tsx'
 import { createSettingsForm } from './settings-form.mjs'
 import { CONFIG_ENTRY_ID } from '../identity.mjs'
 
-export const inject = ['slots', 'configForms', 'remote', 'remote.session']
+export const inject = ['slots', 'configForms', 'remote', 'remote:models']
 
 export function apply(ctx: ClientContext): void {
   // Rule migration callbacks are executable code and cannot cross the JSON settings transport.
   const scope = createSettingsForm(ctx.configForms.get<Settings>(CONFIG_ENTRY_ID), ctx.configForms.describe())
   const loadCatalog = async (): Promise<ModelCatalog> => {
-    const response = await ctx.remote.session.modelCatalog()
+    const response = await ctx.remote.models.catalog()
     if (!response.ok) throw new Error(`${response.error.code}: ${response.error.message}`)
     return response.value
   }

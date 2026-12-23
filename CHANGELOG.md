@@ -1,5 +1,12 @@
 # 更新记录
 
+## 0.2.3 (2026-12-23)
+
+- 设置页通过共享模型目录选择判定模型，不需要打开会话。
+- The decision model picker reads the shared catalog independently of the active session.
+- 插件安装清单新增 DSH 0.4.0-alpha.1、Cordis 4.2.2-alpha.1、Schemastery 3.20.2-alpha.1、React 19.3.1，保留原版本范围。
+- The plugin manifest now accepts DSH 0.4.0-alpha.1, Cordis 4.2.2-alpha.1, Schemastery 3.20.2-alpha.1, React 19.3.1. Previous version ranges remain in the manifest.
+
 ## 0.2.2
 
 - 默认仅保留技能裁剪，使用严格大于 50/100 的分数筛选，不限制合格项数量；已有显式规则不强制迁移，设置页停止自动补工作群预置规则。

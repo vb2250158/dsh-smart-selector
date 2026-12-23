@@ -2,6 +2,8 @@
 
 `dsh-smart-selector` succeeds `dsh-jev-context-gate`. It uses an independent model to judge event inputs, select candidates and execute configured actions. Supported backends include native decision models from JEV, GPT and other families, plus ordinary chat models. Read the [migration guide](docs/upgrade-0.2.0_en.md) before replacing the old plugin.
 
+On DSH 0.4.0-alpha.1 the settings page loads the shared model catalog so you can select a decision model without an active session.
+
 English | [简体中文](README.md)
 
 Smart Selector for DSH (package `dsh-smart-selector`). Plugins → Smart selector configures event judgements, content selection, and actions; DSH 0.2 reads and writes configuration by the plugin entry ID `dsh-jev-context-gate`. A separate judge model reads selected event content, answers the configured question type, and activates the action owned by the selected option. Ordinary models use LLM JSON estimates. Select a supported native OpenRouter decision model in the same dropdown to use the Decisions API. Ordinary models remain responsible for actions that generate text.
