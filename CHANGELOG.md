@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.2.4 (2026-12-23)
+
+- 插件安装清单新增 Cordis 4.2.2-alpha.3、Schemastery 3.20.2-alpha.3，保留原版本范围。
+- The plugin manifest now accepts Cordis 4.2.2-alpha.3, Schemastery 3.20.2-alpha.3. Previous version ranges remain in the manifest.
+
 ## 0.2.3 (2026-12-23)
 
 - 设置页通过共享模型目录选择判定模型，不需要打开会话。

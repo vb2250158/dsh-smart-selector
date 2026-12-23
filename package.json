@@ -1,6 +1,6 @@
 {
   "name": "dsh-smart-selector",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Model-driven selection, event judgement and configurable actions for DeepSeek Harness",
   "type": "module",
   "main": "lib/index.js",
@@ -67,7 +67,7 @@
   "peerDependencies": {
     "dsh-codex-model-selector": ">=0.1.18 <0.2.0",
     "@deepseek-ai/dsh-credentials": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
-    "@deepseek-ai/cordis": ">=4.0.5-alpha.1 <5.0.0 || 4.2.2-alpha.1",
+    "@deepseek-ai/cordis": ">=4.0.5-alpha.1 <5.0.0 || 4.2.2-alpha.1 || 4.2.2-alpha.3",
     "@deepseek-ai/dsh-llm": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
     "@deepseek-ai/dsh-tools": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
     "@deepseek-ai/dsh-skill": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
@@ -78,7 +78,7 @@
     "@deepseek-ai/dsh-client-ui-settings": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
     "@deepseek-ai/dsh-client-ui-slots": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
     "react": "^18.2.0 || 19.3.1",
-    "@deepseek-ai/schemastery": ">=3.18.5-alpha.1 <4.0.0 || 3.20.2-alpha.1",
+    "@deepseek-ai/schemastery": ">=3.18.5-alpha.1 <4.0.0 || 3.20.2-alpha.1 || 3.20.2-alpha.3",
     "@deepseek-ai/dsh-api-session-controller": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
     "@deepseek-ai/dsh-client-ui-renderer": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
     "@deepseek-ai/dsh-client-ui-session": ">=0.2.1-alpha.1 <0.3.0 || 0.4.0-alpha.1",
