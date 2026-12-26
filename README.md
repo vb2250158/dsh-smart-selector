@@ -2,7 +2,7 @@
 
 `dsh-smart-selector` 是 `dsh-jev-context-gate` 的后续插件。通过独立判定模型判断事件输入、筛选候选并执行已配置的动作，支持 JEV、GPT 等原生决策模型和普通聊天模型。从旧插件升级前阅读[迁移说明](docs/upgrade-0.2.0.md)。
 
-DSH 0.4.0-alpha.1 的设置页通过宿主共享目录加载模型，未选中会话时也能选择判定模型。原版配置迁移说明见[兼容性说明](docs/dsh-0.2-compatibility.md)。
+DSH 0.4.0-alpha.2 的设置页通过宿主共享目录加载模型，未选中会话时也能选择判定模型。原版配置迁移说明见[兼容性说明](docs/dsh-0.2-compatibility.md)。
 
 [English](README_en.md) | 简体中文
 

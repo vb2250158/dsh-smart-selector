@@ -2,7 +2,7 @@
 
 `dsh-smart-selector` succeeds `dsh-jev-context-gate`. It uses an independent model to judge event inputs, select candidates and execute configured actions. Supported backends include native decision models from JEV, GPT and other families, plus ordinary chat models. Read the [migration guide](docs/upgrade-0.2.0_en.md) before replacing the old plugin.
 
-On DSH 0.4.0-alpha.1 the settings page loads the shared model catalog so you can select a decision model without an active session.
+On DSH 0.4.0-alpha.2 the settings page loads the shared model catalog so you can select a decision model without an active session.
 
 English | [简体中文](README.md)
 
