@@ -181,3 +181,5 @@ The icon uses a centered 36 × 36 viewBox to leave more space around the artwork
 原生 Jev 概率 API 不经过 `llm/stream`。性能统计 0.1.3 或以上通过可选 `chatStageTiming.request` 分别记录每次原生判定的模型、用途、规则和请求耗时；整包返回不产生首 token 计时。
 
 候选筛选将当次验证后的评分、排序、选中结果和规则参数写入可忽略的 catalog-selection 会话事件，通过 selectionId 关联统计调用。记录不含对话、问题文本或技能正文；记录失败不改变筛选结果。
+
+> 0.2.6 的兼容目标为 DSH 0.4.0-rc.1（上游 a27af8b2726eccfcbdbffc1c79b5100248bb81bc）；测试与部署结果待单独确认。
